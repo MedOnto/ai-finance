@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand: #3b82f6;
+  --color-brand-light: #60a5fa;
+  --color-brand-dark: #1d4ed8;
+  --color-finance: #1e3a8a;
+  --color-finance-light: #3b82f6;
+  --color-health: #22c55e;
+  --color-health-light: #4ade80;
+  --color-alert: #ef4444;
+  --color-warning: #f59e0b;
+  --color-compliance: #10b981;
+  --color-surface: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-surface-hover: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(30, 58, 138, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(30, 58, 138, 0.04);
+  --sidebar-width: 240px;
+  --header-height: 56px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 统一卡片：白底 + 细边框 + 轻阴影 */
+  .surface-card {
+    @apply bg-white border border-surface-200 rounded-xl p-4;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card {
+    @apply bg-white border border-surface-200 rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-static {
+    @apply bg-white border border-surface-200 rounded-xl p-4;
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-card-static {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .kpi-card {
+    @apply bg-white border border-surface-200 rounded-xl px-4 py-3 flex flex-col justify-between;
+    min-height: 88px;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* 页面标题体系 */
+  .page-title {
+    @apply text-2xl font-bold text-finance-800 font-display tracking-tight;
+  }
+
+  .page-desc {
+    @apply text-sm text-surface-500 mt-1;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-finance-800 flex items-center gap-2;
+  }
+
+  .section-hint {
+    @apply text-[11px] text-surface-500 mt-0.5;
+  }
+
+  /* 表单控件（此前多处引用但未定义） */
+  .input-field {
+    @apply px-3 py-2 rounded-[10px] border border-surface-200 bg-white text-sm text-surface-800;
+    @apply placeholder:text-surface-400;
+    @apply transition-colors duration-150;
+  }
+
+  .input-field:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  .input-field:disabled {
+    @apply bg-surface-50 text-surface-400 cursor-not-allowed;
+  }
+
+  /* Tab / 分段控件 */
+  .tab-bar {
+    @apply inline-flex items-center gap-1 p-1 bg-surface-100 rounded-xl;
+  }
+
+  .tab-item {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-150;
+    @apply text-surface-500 hover:text-surface-700;
+  }
+
+  .tab-item-active {
+    @apply bg-white text-finance-700 shadow-sm;
+  }
+
+  /* 筛选 / 工具条 */
+  .toolbar {
+    @apply flex flex-wrap items-center gap-3 p-3 rounded-xl bg-surface-50/70 border border-surface-200/70;
+  }
+
+  .page-link {
+    @apply text-sm text-finance-700 hover:text-finance-800 underline underline-offset-2 transition-colors;
+  }
+
+  /* 卡片内顶栏 Tab（Settings / PDCA / 情景等） */
+  .card-tabs {
+    @apply flex border-b border-surface-200/70 overflow-x-auto;
+  }
+
+  .card-tab {
+    @apply relative px-5 py-3 text-sm font-medium whitespace-nowrap transition-colors duration-150;
+    @apply text-surface-400 hover:text-surface-600;
+  }
+
+  .card-tab-active {
+    @apply text-finance-700;
+  }
+
+  /* 表格表头统一 */
+  .table-th {
+    @apply text-left py-2.5 px-3 text-xs font-medium text-surface-500 uppercase tracking-wider;
+  }
+
+  .table-th-center {
+    @apply text-center py-2.5 px-3 text-xs font-medium text-surface-500 uppercase tracking-wider;
+  }
+
+  .table-th-right {
+    @apply text-right py-2.5 px-3 text-xs font-medium text-surface-500 uppercase tracking-wider;
+  }
+
+  .badge-red {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+  }
+
+  .badge-orange {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(249, 115, 22, 0.1);
+    color: #c2410c;
+  }
+
+  .badge-amber {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(245, 158, 11, 0.1);
+    color: #b45309;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(34, 197, 94, 0.1);
+    color: #15803d;
+  }
+
+  .badge-blue {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(59, 130, 246, 0.1);
+    color: #1d4ed8;
+  }
+
+  .badge-purple {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(139, 92, 246, 0.1);
+    color: #7c3aed;
+  }
+
+  .badge-gray {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium;
+    background: rgba(100, 116, 139, 0.1);
+    color: #475569;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[10px] text-sm font-medium transition-all duration-150;
+    background: #1d4ed8;
+    color: white;
+    box-shadow: 0 1px 2px rgba(29, 78, 216, 0.2);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #1e40af;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[10px] text-sm font-medium transition-all duration-150;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    color: #475569;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: var(--color-border-strong);
+    color: #1e293b;
+  }
+
+  .btn-secondary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150;
+    @apply text-surface-500 hover:text-finance-600 hover:bg-finance-50;
+  }
+
+  .data-card {
+    @apply surface-card;
+  }
+
+  .metric-value {
+    @apply text-2xl font-bold font-display tracking-tight;
+    color: #1e293b;
+  }
+
+  .metric-label {
+    @apply text-xs font-medium uppercase tracking-wider;
+    color: #94a3b8;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-4 text-center;
+  }
+
+  .empty-state-text {
+    @apply text-sm text-surface-500;
+  }
+
+  .loading-state {
+    @apply flex items-center justify-center h-64 text-surface-400 text-sm;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-surface-700 mb-1;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* v10.0: 删除 .ambient-bg 漂移动画（视觉降噪） */
